@@ -9,17 +9,17 @@ Working backlog for moving each project to the omp split. Procedure: [`README.md
 
 ## Open
 
-Every project with a contract: add the `Docs:` line under Gate (README §3) naming its human docs. The "docs are part of done" rule already applies through the system prompt; the line tells agents which files count.
+`Docs:` lines are in every contract except SisuPrEditor (its two omp sessions own that tree; add the line there next).
 
 Enforcement survey, 2026-12-08. "Hooks" are git hooks unless marked `claude`: `.claude/settings.json` hooks run under Claude Code; whether omp runs them is unverified.
 
 | Project | Lines | Gate | Git hooks | Secret scan | Remaining |
 | --- | ---: | --- | --- | --- | --- |
-| SisuMate | 277 | `run_full_suite.sh` | none (claude: `_factory.py` pre-tool + stop) | `scan_release_secrets.sh` (in suite) | README §5 step 4; no git-level guard if a harness skips the claude hooks. Stale comment in `scripts/test20_admob_smoke.sh` cites `CLAUDE.md §7` (now `AGENTS.md §8`); fix with the next `scripts/` change |
-| SisuMacDroid | 157 | `gate.sh` | none | none | Add a pre-commit hook (gate receipt + secret scan) — its contract says "no harness hook yet"; then README §5 step 4 |
-| SisuPlayer | 146 | `gate.sh` | pre-commit (receipt) | none | Add a secret scan to the gate or hook; README §5 step 4 |
-| SisuAssistant | 175 | `verify.sh` | pre-commit, commit-msg, pre-push (+ claude secret hook) | `scan_secrets.sh` | README §5 step 4 |
-| Poseidon | 358 | `verify.sh` | pre-commit | `scan_secrets.sh` | README §5 step 4 |
+| SisuMate | 279 | `run_full_suite.sh` | none (claude: `_factory.py` pre-tool + stop) | `scan_release_secrets.sh` (in suite) | README §5 step 4; no git-level guard if a harness skips the claude hooks. Stale comment in `scripts/test20_admob_smoke.sh` cites `CLAUDE.md §7` (now `AGENTS.md §8`); fix with the next `scripts/` change |
+| SisuMacDroid | 166 | `gate.sh` (secret scan, receipt `.gate/receipt`) | pre-commit (staged secret scan + receipt) | `secret_scan.py` (gate + hook) | README §5 step 4 |
+| SisuPlayer | 153 | `gate.sh` (secret scan first) | pre-commit (staged secret scan + receipt) | `secret_scan.py` (gate + hook) | README §5 step 4 |
+| SisuAssistant | 177 | `verify.sh` | pre-commit, commit-msg, pre-push (+ claude secret hook) | `scan_secrets.sh` | README §5 step 4 |
+| Poseidon | 360 | `verify.sh` | pre-commit | `scan_secrets.sh` | README §5 step 4 |
 | SisuPrEditor | 140 | `gate.sh` (secret + hidden-unicode scan; enforces `@AGENTS.md` and the adapter) | pre-push (auto-deploy on green) (+ claude) | `secret_scan.py` (in gate) | README §5 step 4 |
 | SuperBoxS7Max | 81 | none | not a git repo | none | Device toolkit; no gate needed unless code grows. Not under version control |
 | boating | 389 | none | not a git repo | none | Task brief (§4.3). Its links to `../CLAUDE.md`, `../environment.md`, `../rea-skills.md` and `../phone-apk/` point above the repo while `phone-apk/` sits inside it; owner to confirm. Not under version control |

@@ -86,7 +86,7 @@ For Claude Code, run the same prompt with `claude -p '<prompt>' --model haiku --
 - `.ai_context/risks.md`: open cascades and do-not-touch only; delete resolved rows.
 - `skills/task-lifecycle/SKILL.md` and `skills/verification-before-completion/SKILL.md`; add others only on need.
 - One gate script that runs lint, tests, build, and required live checks and writes a receipt only on full green.
-- Hooks for rules that keep failing: generated files, governance edits, secret reads, git sweeps, commits without a receipt, stopping while red.
+- Hooks for rules that keep failing: generated files, governance edits, secret reads, git sweeps, commits without a receipt, stopping while red. Reusable starting point, copied as-is between repos: SisuMacDroid's `scripts/secret_scan.py` + `scripts/test_secret_scan.py` (secrets, credential files, hidden unicode; `--staged` for hooks), `scripts/source-hash.sh`, and `.githooks/pre-commit` (staged secret scan on every commit; code changes need a fresh green receipt). The gate runs the scan, requires `git config core.hooksPath .githooks`, and writes the receipt only on green.
 
 Research, firmware, and small repos skip `.ai_context/` unless the context outgrows one file. Pick the recipe by project type: [`omp-playbook.md` §4](omp-playbook.md#4-setup-recipes).
 
