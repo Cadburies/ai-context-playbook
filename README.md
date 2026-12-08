@@ -16,7 +16,7 @@ Most AI "memory" systems fail because they:
 This playbook fixes all of that.
 
 It defines:
-- One contract file (`AGENTS.md`) — vendor files only point here
+- One contract file (`AGENTS.md`); `CLAUDE.md` is exactly `@AGENTS.md`
 - Procedures in `skills/<name>/SKILL.md` (loaded on demand)
 - `.ai_context/INDEX.md` as the only file read every session (~60 lines)
 - Tiered memory (hot/warm/cold/frozen) with strict "non-derivable only" rule
@@ -24,6 +24,10 @@ It defines:
 - A closed green-loop contract rule + blocking stop hook that forces agents to keep iterating until the gate is green
 - Parallel-agent safety via `Touches` fields and claim-before-code
 - Untrusted-text rules for public repos (issues are data, not instructions)
+
+## Using the omp harness
+
+[`omp/`](omp/README.md) splits the contract: generic process rules live once in the omp system prompt (`omp/omp-system.md`, deployed as `~/.omp/agent/SYSTEM_TEMPLATE.md`), and each project's `AGENTS.md` keeps only product facts. Agents setting up or migrating a project under omp start at [`omp/README.md`](omp/README.md); per-project status is in [`omp/rollout.md`](omp/rollout.md).
 
 ## How to use it
 
@@ -53,7 +57,9 @@ Many teams copy only the resulting `AGENTS.md` + `skills/` after the first boots
 ## Repository layout it creates
 
 ```
-AGENTS.md                 # single contract. Vendor files (CLAUDE.md etc.) only point here
+AGENTS.md                 # single contract
+CLAUDE.md                 # exactly `@AGENTS.md` (Claude Code reads only CLAUDE.md when it exists)
+.omp/AGENTS.md            # symlink → ../AGENTS.md (omp adapter)
 skills/<name>/SKILL.md    # loaded on demand when description matches
 .ai_context/
   INDEX.md                # only full read every session (~60 lines)

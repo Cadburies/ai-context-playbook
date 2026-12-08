@@ -4,6 +4,8 @@ Portable. Copy this file into any repo (or paste the **Bootstrap prompt** into a
 
 **Reference implementation:** SisuMate (`AGENTS.md`, `skills/`, `.ai_context/`). That contract is over the line budget below. Copy these patterns, not that file.
 
+**Using omp?** Start at [`omp/README.md`](omp/README.md). Under omp, global process rules move to the system prompt (`omp/omp-system.md`), `AGENTS.md` keeps only project facts, and each project also gets the `.omp/AGENTS.md` adapter below.
+
 ---
 
 ## Why this exists
@@ -42,13 +44,26 @@ skills/<name>/SKILL.md    # procedures, loaded only when the description matches
   archive/                # cold history — never in the routing table
 ```
 
-Vendor pointer (the *entire* file, nothing else):
+Vendor pointer `CLAUDE.md` (the *entire* file, nothing else):
 
 ```markdown
-Follow AGENTS.md.
+@AGENTS.md
 ```
 
-This must be the *entire contents* of any vendor pointer file (`CLAUDE.md`, `.cursorrules`, etc.). No additional text, no backticks, no second line, no `@AGENTS.md`. Any file containing more is a violation and must be reduced to exactly this line.
+Plus the omp adapter, a symlink:
+
+```bash
+mkdir -p .omp && ln -sfn ../AGENTS.md .omp/AGENTS.md
+```
+
+Why this exact form:
+
+- When a `CLAUDE.md` exists, Claude Code reads **only** `CLAUDE.md`; the `@AGENTS.md` import is what pulls the contract in ([Claude Code docs](https://code.claude.com/docs/en/memory.md#agents-md)). Prose such as `Follow AGENTS.md.` loads nothing; the agent sees one line and no rules.
+- omp loads one context file per directory, so the root `CLAUDE.md` shadows the root `AGENTS.md`. omp expands `@AGENTS.md` too, and `.omp/AGENTS.md` makes omp load the contract natively whatever `CLAUDE.md` says. Measured on omp 19.4.9: bare pointer → contract missing; `@AGENTS.md`, a `CLAUDE.md` symlink, or the adapter → contract loaded.
+- Not a `CLAUDE.md` → `AGENTS.md` symlink: omp handles it, but Claude Code does not document it and symlinks break on Windows checkouts.
+- Other harnesses (Codex, Cursor, Copilot, recent Claude Code with no `CLAUDE.md`) read `AGENTS.md` natively; add no pointer for them. A legacy file such as `.cursorrules` that cannot import holds exactly `Follow AGENTS.md.`
+
+Any vendor file containing more than its pointer is a violation and must be reduced. Verify loading with the probe in [`omp/README.md`](omp/README.md) §2.
 
 Backlog is **one** of these, never both:
 
@@ -473,7 +488,7 @@ If prose `.ai_context` (excluding archive, optional changelog, and an exempt cat
 | React/Next | route tree, global store, API client, design tokens |
 | Rails/Django | routes, models/migrations, policy/auth files |
 | Monorepo | INDEX routes by package. Never load sibling package context by default |
-| Any agent harness | One `AGENTS.md`. Vendor files point at it. Skills in a harness-agnostic folder. A symlink is the adapter |
+| Any agent harness | One `AGENTS.md`. `CLAUDE.md` is exactly `@AGENTS.md`; omp gets `.omp/AGENTS.md` → `../AGENTS.md`. Skills in a harness-agnostic folder. A symlink is the adapter |
 
 Always invent routing rows that match **how you actually task the agent**, not a generic template.
 
