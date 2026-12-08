@@ -9,14 +9,18 @@ Working backlog for moving each project to the omp split. Procedure: [`README.md
 
 ## Open
 
-| Project | `AGENTS.md` lines | Remaining |
-| --- | ---: | --- |
-| SisuMate | 354 → 310 | Move `## How a task works` (§1–§8) into `skills/sisu-task/` together with every file that cites it: `skills/sisu-task`, `skills/schema-change`, `.ai_context/INDEX.md`, `scripts/run_full_suite.sh`. Then README §5 |
-| SisuMacDroid | 201 → 157 | README §5 step 4: one real task through the gate |
-| SisuPlayer | 195 → 146 | README §5 step 4 |
-| SisuAssistant | 218 → 175 | README §5 step 4 |
-| Poseidon | 374 → 358 | README §5 step 4. The rest is product scope and a task checklist |
-| boating | 389, unchanged | Task brief (§4.3); no generic process to cut. Its links to `../CLAUDE.md`, `../environment.md`, `../rea-skills.md` and `../phone-apk/` point above the repo; `phone-apk/` exists inside it, so the paths likely need `./` — owner to confirm |
+Enforcement survey, 2026-12-08. "Hooks" are git hooks unless marked `claude`: `.claude/settings.json` hooks run under Claude Code; whether omp runs them is unverified.
+
+| Project | Lines | Gate | Git hooks | Secret scan | Remaining |
+| --- | ---: | --- | --- | --- | --- |
+| SisuMate | 277 | `run_full_suite.sh` | none (claude: `_factory.py` pre-tool + stop) | `scan_release_secrets.sh` (in suite) | README §5 step 4; no git-level guard if a harness skips the claude hooks. Stale comment in `scripts/test20_admob_smoke.sh` cites `CLAUDE.md §7` (now `AGENTS.md §8`); fix with the next `scripts/` change |
+| SisuMacDroid | 157 | `gate.sh` | none | none | Add a pre-commit hook (gate receipt + secret scan) — its contract says "no harness hook yet"; then README §5 step 4 |
+| SisuPlayer | 146 | `gate.sh` | pre-commit (receipt) | none | Add a secret scan to the gate or hook; README §5 step 4 |
+| SisuAssistant | 175 | `verify.sh` | pre-commit, commit-msg, pre-push (+ claude secret hook) | `scan_secrets.sh` | README §5 step 4 |
+| Poseidon | 358 | `verify.sh` | pre-commit | `scan_secrets.sh` | README §5 step 4 |
+| SisuPrEditor | 140 | `gate.sh` (secret + hidden-unicode scan; enforces `@AGENTS.md` and the adapter) | pre-push (auto-deploy on green) (+ claude) | `secret_scan.py` (in gate) | README §5 step 4 |
+| SuperBoxS7Max | 81 | none | not a git repo | none | Device toolkit; no gate needed unless code grows. Not under version control |
+| boating | 389 | none | not a git repo | none | Task brief (§4.3). Its links to `../CLAUDE.md`, `../environment.md`, `../rea-skills.md` and `../phone-apk/` point above the repo while `phone-apk/` sits inside it; owner to confirm. Not under version control |
 
 Reference implementation: **SisuPrEditor** (140 lines, `.ai_context/`, skills, adapter). SuperBoxS7Max (81 lines) needed no cuts. `rea` is a checkout of `github.com/morluto/rea`; its `AGENTS.md` is upstream's and is not ours to edit.
 

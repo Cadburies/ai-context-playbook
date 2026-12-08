@@ -53,6 +53,15 @@ Why, per root layout (omp measured on 19.4.9; Claude Code from [its docs](https:
 
 `@AGENTS.md` alone works in both harnesses; the adapter makes omp independent of what `CLAUDE.md` says. If a repo gitignores `.omp/`, the adapter stays local and clones rely on the import.
 
+Enforce it in the gate, not prose (SisuPrEditor `scripts/gate.sh` is the pattern):
+
+```bash
+[ "$(cat CLAUDE.md 2>/dev/null)" = "@AGENTS.md" ] || { echo "CLAUDE.md must be exactly: @AGENTS.md"; fail=1; }
+[ "$(readlink .omp/AGENTS.md 2>/dev/null)" = "../AGENTS.md" ] || { echo ".omp/AGENTS.md must link to ../AGENTS.md"; fail=1; }
+```
+
+When changing the pointer rule, first `rg -n 'Follow AGENTS\.md'` across scripts and hooks: an older gate that enforces the prose pointer goes red the moment `CLAUDE.md` is fixed.
+
 Verify from the project root without tools. The reply must equal the last non-empty line of `AGENTS.md` (`grep -v '^\s*$' AGENTS.md | tail -1`):
 
 ```bash
