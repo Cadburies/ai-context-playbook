@@ -176,7 +176,7 @@ Delete these blocks when they match the global default:
 - The parallel claim protocol; keep only hotspots, bad pairs, and the claim label.
 - Generic git, secret, generated-file, and logging rules; keep only project paths and APIs.
 - A skill catalog longer than a pointer; the skill description is the trigger.
-- A second work-loop section appended after the product contract.
+- A second work-loop section appended after the product contract. Merge its project facts (scripts, close conditions, hotspots, exceptions) into the contract; delete only its generic process.
 
 Keep:
 
@@ -186,6 +186,10 @@ Keep:
 - Key paths.
 - Explicit exceptions where this repo differs from the global default.
 - The closing rule if it is not the global default.
+
+Before cutting, find what cites the contract: `rg -n 'AGENTS\.md' --glob '!AGENTS.md' --glob '!**/archive/**'`. Scripts, hooks, skills, and docs often cite sections by name (`§Parallel agents`) or rules by number (`rule 12`). Keep those headings and numbers; shrink a generic numbered rule to a one-line pointer to its owner rather than renumbering. A procedure section that skills cite is moved to a skill only together with every citing file.
+
+Do not edit the `AGENTS.md` of a third-party checkout (a clone of someone else's project); it belongs upstream.
 
 Typical savings when cutting existing contracts were 550–2,500 tokens per session (DeepSeek tokenizer, `omp toks`). Product facts stay; moving a procedure to a skill changes when it loads, not the total. Per-project numbers and next steps live in [`rollout.md`](rollout.md).
 

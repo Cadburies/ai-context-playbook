@@ -2,24 +2,23 @@
 
 Working backlog for moving each project to the omp split. Procedure: [`README.md`](README.md). Delete a row when the project passes README §5; do not keep history here.
 
-## Loading: done
+## Done everywhere
 
-Every project below has `CLAUDE.md` = `@AGENTS.md` and `.omp/AGENTS.md` → `../AGENTS.md`. On 2026-12-08 (omp 19.4.9) the README §2 probe returned each project's last `AGENTS.md` line. Exception: Poseidon gitignores `.omp/`, so its adapter is local only and clones rely on the import. The `rea` project has no `CLAUDE.md` and loads `AGENTS.md` natively.
+- **Loading.** Every project with a contract has `CLAUDE.md` = `@AGENTS.md` and `.omp/AGENTS.md` → `../AGENTS.md`. The README §2 probe returns each project's own last `AGENTS.md` line (omp 19.4.9). Poseidon gitignores `.omp/`, so its adapter is local only; clones rely on the import.
+- **Slimming.** Generic process removed on 2026-12-08; section names and rule numbers that other files cite were kept (`omp-playbook.md` §6).
 
-## Slimming: open
+## Open
 
-| Project | `AGENTS.md` lines | Next steps | Cut estimate (lines / tokens saved) |
-| --- | ---: | --- | --- |
-| SisuMacDroid | 201 | cut session budget, tiers, green loop (§4.2) | ~198 → 152 / ~620 (measured as MacAndroidFiler) |
-| SisuPlayer | 195 | cut session budget, tiers, green loop, untrusted, parallel, logs, closing | 195 → 115 / 862 |
-| Poseidon | 374 | delete the appended second contract at line 311+ | 374 → 310 / 1,802 |
-| SisuAssistant | 218 | cut session budget, skills list, tiers, self-heal, parallel | 218 → 126 / 2,498 |
-| SisuMate | 354 | move `## How a task works` to a skill; cut green loop | 354 → 216 / 2,508 |
-| boating | 389 | audit per §6 | not measured |
-| SuperBoxS7Max | 81 | firmware recipe §4.7; size already fine | — |
-| rea | 137 | research recipe §4.3; no `.ai_context/` | — |
+| Project | `AGENTS.md` lines | Remaining |
+| --- | ---: | --- |
+| SisuMate | 354 → 310 | Move `## How a task works` (§1–§8) into `skills/sisu-task/` together with every file that cites it: `skills/sisu-task`, `skills/schema-change`, `.ai_context/INDEX.md`, `scripts/run_full_suite.sh`. Then README §5 |
+| SisuMacDroid | 201 → 157 | README §5 step 4: one real task through the gate |
+| SisuPlayer | 195 → 146 | README §5 step 4 |
+| SisuAssistant | 218 → 175 | README §5 step 4 |
+| Poseidon | 374 → 358 | README §5 step 4. The rest is product scope and a task checklist |
+| boating | 389, unchanged | Task brief (§4.3); no generic process to cut. Its links to `../CLAUDE.md`, `../environment.md`, `../rea-skills.md` and `../phone-apk/` point above the repo; `phone-apk/` exists inside it, so the paths likely need `./` — owner to confirm |
 
-Reference implementation: **SisuPrEditor** (140 lines, `.ai_context/`, skills, adapter). Copy its layout.
+Reference implementation: **SisuPrEditor** (140 lines, `.ai_context/`, skills, adapter). SuperBoxS7Max (81 lines) needed no cuts. `rea` is a checkout of `github.com/morluto/rea`; its `AGENTS.md` is upstream's and is not ours to edit.
 
 ## Projects without a contract
 
