@@ -45,13 +45,13 @@ This setup is omp-first. Claude Code, Cursor, and other harnesses do not load `o
 | Content | Goes to | Notes |
 | --- | --- | --- |
 | Session budget, tiers, self-heal | `omp-system.md` | Same for every project |
-| Green loop | `omp-system.md` | Project supplies only the gate command, receipt path, and evidence |
+| Green loop, including "docs are part of done" | `omp-system.md` | Project supplies only the gate command, receipt path, evidence, and its doc list |
 | Untrusted text | `omp-system.md` | Same for every project |
 | Parallel claim protocol | `omp-system.md` | Project supplies hotspots, bad pairs, and the claim label |
 | Git, secrets, generated files, logging | `omp-system.md` | Project supplies paths and APIs |
 | Product intent, architecture | `AGENTS.md` | Non-derivable facts only |
 | Hard invariants | `AGENTS.md` | What must not be reversed |
-| Gate command, receipt, evidence | `AGENTS.md` | One command, plus what the gate cannot cover |
+| Gate command, receipt, evidence, doc list | `AGENTS.md` | One command, plus what the gate cannot cover, plus the human docs every change must keep current |
 | Hotspots, bad pairs | `AGENTS.md` | Single-owner paths and unsafe pairs |
 | Key paths | `AGENTS.md` | Pointers, not inventories |
 | `NEXT`, Read-Next | `.ai_context/INDEX.md` | Keep `NEXT` at six lines or fewer |
@@ -181,7 +181,7 @@ Delete these blocks when they match the global default:
 Keep:
 
 - One product paragraph, architecture decisions, hard invariants.
-- The one gate command and what it does not cover.
+- The one gate command and what it does not cover, plus the `Docs:` list of human docs every change keeps current.
 - Hotspots, bad pairs, claim label.
 - Key paths.
 - Explicit exceptions where this repo differs from the global default.

@@ -198,6 +198,8 @@ A coding task is unfinished while the gate is missing or red. On red, read the f
 
 Green means the one gate script exited 0 after the last edit: lint, tests, the build if the repo has one, and the live checks that task requires. Failure count is 0. A skipped check the task required is not green. The script writes the receipt. The agent never does. A receipt is valid only if the script's start hashes, end hashes, and the content being committed match, and the failure count is 0.
 
+Docs are part of done. Before closing an issue, update in the same change every document the change makes wrong or incomplete: READMEs, install/user/developer/ops guides, the skill whose procedure changed, contract facts, and each doc the contract lists under its gate. Docs point at source; they never copy it. The issue comment names the docs updated, or says no doc was affected.
+
 The stop hook blocks and sends the agent back with that reason. A warning the agent can ignore is not a loop. If the harness caps consecutive continuations, a forced stop is not green: do not commit, and do not claim done. If the harness cannot block stop, say so in the contract. Commit denial alone stops a red push. It does not make the agent keep working.
 
 ---
@@ -296,7 +298,7 @@ Include:
 3. Hard invariants: layering (UI does not talk to the database or the backend), codegen (never hand-edit generated files), secrets, entitlement checks.
 4. Untrusted-text rule, if the repo is public or the agent reads external text.
 5. Claim-before-code, hotspots, and bad pairs, if more than one agent shares the tree.
-6. The one gate command, and the "no inline shell operators" rule if the harness needs it.
+6. The one gate command, the list of human docs every change keeps current, and the "no inline shell operators" rule if the harness needs it.
 7. A short key-paths table (path pointers, not catalogs).
 8. Conditional rules, only if true for this product (below).
 

@@ -9,6 +9,8 @@ Working backlog for moving each project to the omp split. Procedure: [`README.md
 
 ## Open
 
+Every project with a contract: add the `Docs:` line under Gate (README §3) naming its human docs. The "docs are part of done" rule already applies through the system prompt; the line tells agents which files count.
+
 Enforcement survey, 2026-12-08. "Hooks" are git hooks unless marked `claude`: `.claude/settings.json` hooks run under Claude Code; whether omp runs them is unverified.
 
 | Project | Lines | Gate | Git hooks | Secret scan | Remaining |

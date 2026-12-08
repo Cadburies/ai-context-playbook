@@ -77,6 +77,7 @@ For Claude Code, run the same prompt with `claude -p '<prompt>' --model haiku --
 - **New project:** copy `agents.md` to `<project>/AGENTS.md`, replace every `<...>`, delete conditional sections that are false.
 - **Existing fat contract:** delete what `omp-system.md` already owns (session budget, tiers, self-heal, generic green loop, untrusted text, parallel protocol, generic git/secret/generated/log rules, skill catalogs, any second work-loop section). Keep the product paragraph, architecture, hard invariants, gate command and evidence, hotspots, key paths, and explicit exceptions. Move procedures to skills.
 - Target 60–100 lines; 120–150 when product invariants are substantial. Never delete product facts to hit a number.
+- Under Gate, add a `Docs:` line naming the project's human docs (READMEs, install/user/developer/ops guides). The system prompt makes keeping them current part of done for every issue; the line tells agents which files that means here.
 - `AGENTS.md`, `skills/`, the gate, and hooks are governance: propose the diff, get the user's approval, then write it.
 
 ## 4. Add the router, procedures, gate, and hooks (only what the project needs)

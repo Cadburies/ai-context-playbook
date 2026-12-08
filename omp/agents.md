@@ -10,6 +10,7 @@ Contract layers: process and safety come from the omp system prompt. This file o
 - Runs: `<lint, tests, build, live checks>`
 - Receipt: `<.gate/receipt>`; docs-only: `<exempt | not exempt>`
 - Project evidence: `<device/live/deploy checks the gate cannot cover>`
+- Docs: `<README.md, INSTALLATION.md, docs/…, the user/developer guides>` stay current with every change (system prompt "Docs are part of done"). `<Checked by: gate step | review | owner>`
 - Closing rule: `<agent commits and pushes on green | human commits>`
 
 ## Hard invariants
